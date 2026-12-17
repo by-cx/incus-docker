@@ -66,8 +66,7 @@ jobs:
           context: ./debian-version
           build-args: |
             INCUS_CHANNEL=${{ matrix.channel }}
-          cache-from: type=gha,scope=${{ matrix.tag }}
-          cache-to: type=gha,mode=max,scope=${{ matrix.tag }}
+          no-cache: true
           labels: |
             org.opencontainers.image.source=https://github.com/by-cx/incus-docker
             org.opencontainers.image.description=Incus in a Debian Trixie container
