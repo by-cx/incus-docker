@@ -46,9 +46,6 @@ jobs:
           bash -n debian-version/incus-entrypoint
           test -x bin/incus-container
 
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
-
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
@@ -70,7 +67,7 @@ jobs:
           labels: |
             org.opencontainers.image.source=https://github.com/by-cx/incus-docker
             org.opencontainers.image.description=Incus in a Debian Trixie container
-          platforms: linux/amd64,linux/arm64
+          platforms: linux/amd64
           provenance: mode=max
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ matrix.tag }}

@@ -14,7 +14,7 @@ Silverblue as the primary test environment.
 
 ## Images
 
-Images are published for `linux/amd64` and `linux/arm64`:
+Images are published for `linux/amd64`:
 
 | Image | Zabbly channel | Purpose |
 | --- | --- | --- |
